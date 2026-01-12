@@ -1,0 +1,261 @@
+{
+    "info": {
+        "_postman_id": "vodafone-api-test",
+        "name": "Vodafone Egypt API Test",
+        "description": "Collection to test Vodafone Egypt APIs used in the bot.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "1. Get Auth Code (Browser Flow - Manual Step)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "https://web.vodafone.com.eg/auth/realms/vf-realm/protocol/openid-connect/auth?client_id=website&redirect_uri=https://web.vodafone.com.eg/ar/KClogin&state=286d1217-db14-4846-86c1-9539beea01ed&response_mode=query&response_type=code&scope=openid&nonce=randonstr&kc_locale=en",
+                            "protocol": "https",
+                            "host": [
+                                "web",
+                                "vodafone",
+                                "com",
+                                "eg"
+                            ],
+                            "path": [
+                                "auth",
+                                "realms",
+                                "vf-realm",
+                                "protocol",
+                                "openid-connect",
+                                "auth"
+                            ],
+                            "query": [
+                                {
+                                    "key": "client_id",
+                                    "value": "website"
+                                },
+                                {
+                                    "key": "redirect_uri",
+                                    "value": "https://web.vodafone.com.eg/ar/KClogin"
+                                },
+                                {
+                                    "key": "state",
+                                    "value": "286d1217-db14-4846-86c1-9539beea01ed"
+                                },
+                                {
+                                    "key": "response_mode",
+                                    "value": "query"
+                                },
+                                {
+                                    "key": "response_type",
+                                    "value": "code"
+                                },
+                                {
+                                    "key": "scope",
+                                    "value": "openid"
+                                },
+                                {
+                                    "key": "nonce",
+                                    "value": "randomstr"
+                                },
+                                {
+                                    "key": "kc_locale",
+                                    "value": "en"
+                                }
+                            ]
+                        },
+                        "description": "This step is usually done in browser. The response contains a form action URL to post credentials."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "2. Exchange Code for Token",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/x-www-form-urlencoded"
+                            },
+                            {
+                                "key": "Origin",
+                                "value": "https://web.vodafone.com.eg"
+                            },
+                            {
+                                "key": "Referer",
+                                "value": "https://web.vodafone.com.eg/ar/KClogin"
+                            }
+                        ],
+                        "body": {
+                            "mode": "urlencoded",
+                            "urlencoded": [
+                                {
+                                    "key": "code",
+                                    "value": "{{auth_code}}",
+                                    "description": "Code extracted from redirect URL after login",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "grant_type",
+                                    "value": "authorization_code",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "client_id",
+                                    "value": "website",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "redirect_uri",
+                                    "value": "https://web.vodafone.com.eg/ar/KClogin",
+                                    "type": "text"
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "https://web.vodafone.com.eg/auth/realms/vf-realm/protocol/openid-connect/token",
+                            "protocol": "https",
+                            "host": [
+                                "web",
+                                "vodafone",
+                                "com",
+                                "eg"
+                            ],
+                            "path": [
+                                "auth",
+                                "realms",
+                                "vf-realm",
+                                "protocol",
+                                "openid-connect",
+                                "token"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Services",
+            "item": [
+                {
+                    "name": "Get Usage Report",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{access_token}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "msisdn",
+                                "value": "{{msisdn}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "api-host",
+                                "value": "UsageManagementHost"
+                            }
+                        ],
+                        "url": {
+                            "raw": "https://web.vodafone.com.eg/services/dxl/usage/usageConsumptionReport?bucket.product.publicIdentifier={{msisdn}}&@type=aggregated",
+                            "protocol": "https",
+                            "host": [
+                                "web",
+                                "vodafone",
+                                "com",
+                                "eg"
+                            ],
+                            "path": [
+                                "services",
+                                "dxl",
+                                "usage",
+                                "usageConsumptionReport"
+                            ],
+                            "query": [
+                                {
+                                    "key": "bucket.product.publicIdentifier",
+                                    "value": "{{msisdn}}"
+                                },
+                                {
+                                    "key": "@type",
+                                    "value": "aggregated"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Renew Flex",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{access_token}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "msisdn",
+                                "value": "{{msisdn}}",
+                                "type": "text"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json",
+                                "type": "text"
+                            },
+                            {
+                                "key": "api-host",
+                                "value": "ProductOrderingManagement"
+                            },
+                            {
+                                "key": "useCase",
+                                "value": "FLEX_RENEWAL"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"channel\": {\"name\": \"web\"},\n    \"orderItem\": [{\n        \"action\": \"add\",\n        \"product\": {\n            \"characteristic\": [\n                {\"name\": \"WorkflowName\", \"value\": \"FlexRenewal\"},\n                {\"name\": \"ActionID\", \"value\": \"15\"}\n            ],\n            \"relatedParty\": [{\"id\": \"{{msisdn}}\", \"name\": \"MSISDN\", \"role\": \"Subscriber\"}]\n        },\n        \"eCode\": 0\n    }],\n    \"@type\": \"FlexRenewal\"\n}"
+                        },
+                        "url": {
+                            "raw": "https://mobile.vodafone.com.eg/services/dxl/pom/productOrder",
+                            "protocol": "https",
+                            "host": [
+                                "mobile",
+                                "vodafone",
+                                "com",
+                                "eg"
+                            ],
+                            "path": [
+                                "services",
+                                "dxl",
+                                "pom",
+                                "productOrder"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "access_token",
+            "value": "YOUR_TOKEN_HERE"
+        },
+        {
+            "key": "msisdn",
+            "value": "010xxxxxxxx"
+        },
+        {
+            "key": "auth_code",
+            "value": "AUTH_CODE_HERE"
+        }
+    ]
+}
